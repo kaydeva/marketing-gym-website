@@ -71,7 +71,6 @@ Marketing Psychology
 🔗 Live Demo
 👉 Demo Link:  https://gym-website-eba90.web.app
 
-# (حطي الرابط لما تجهزيه)
 
 📌 Why This Project Matters
 This concept shows my ability to combine:
