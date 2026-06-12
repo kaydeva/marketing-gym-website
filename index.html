@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Baalbak Gym</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --bg-section: #111111;
+      --accent-gray: #b0b0b0;
+      --accent-glow: #d0d0d0;
+      --text-light: #f5f5f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-light);
+      overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(0,0,0,0.4), rgba(0, 0, 0, 0.85));
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 0 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: inline-block;
+      position: relative;
+      direction: rtl;
+  unicode-bidi: isolate;
+    z-index: 5;
+    }
+
+    .hero-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      color: #cccccc;
+    }
+
+    .hero-subtitle strong {
+      color: var(--accent-glow);
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(10px);
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .hero-cta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #aaaaaa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--accent-gray));
+      opacity: 0.7;
+    }
+
+    /* GENERIC SECTION STYLES */
+
+    section {
+      position: relative;
+      padding: 5rem 1.5rem;
+      color: var(--text-light);
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      color: var(--accent-glow);
+    }
+
+    .section-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .section-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0, 0, 0, 0.9));
+    }
+
+    /* LESH NEHNA */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      padding: 1.4rem 1.2rem;
+      border-radius: 1rem;
+      background: rgba(10,10,10,0.85);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 0 18px rgba(0,0,0,0.6);
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    .why-title {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent-gray);
+    }
+
+    .why-text {
+      font-size: 0.9rem;
+      color: #dddddd;
+      line-height: 1.5;
+    }
+
+    /* PRICING */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pricing-card {
+      padding: 1.8rem 1.4rem;
+      border-radius: 1.2rem;
+      background: rgba(8,8,8,0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 22px rgba(0,0,0,0.7);
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    .pricing-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gray);
+      margin-bottom: 0.4rem;
+    }
+
+    .pricing-name {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pricing-price {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent-glow);
+    }
+
+    .pricing-desc {
+      font-size: 0.9rem;
+      color: #dddddd;
+      line-height: 1.5;
+    }
+
+    /* TRAINERS */
+
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .trainer-card {
+      border-radius: 1.2rem;
+      overflow: hidden;
+      background: rgba(10,10,10,0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 22px rgba(0,0,0,0.7);
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    .trainer-img {
+  width: 100%;
+  height: 260px; /* bigger so face shows */
+  background-size: cover;
+  background-position: top center; /* show the face */
+  filter: grayscale(20%);
+}
+
+
+    .trainer-body {
+      padding: 1.1rem 1.2rem 1.3rem;
+    }
+
+    .trainer-name {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .trainer-role {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gray);
+      margin-bottom: 0.6rem;
+    }
+
+    .trainer-text {
+      font-size: 0.9rem;
+      color: #dddddd;
+      line-height: 1.5;
+    }
+
+    .trainer-card:hover .trainer-img {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2.5rem 1.5rem 2rem;
+      background: #050505;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: #cccccc;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-link {
+      color: var(--accent-glow);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer-joke {
+      font-size: 0.8rem;
+      color: #999999;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      .hero-content {
+        padding-top: 3rem;
+      }
+
+      .hero-title {
+        letter-spacing: 0.08em;
+      }
+
+      .section-title {
+        text-align: center;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <video src="video.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-content">
+              <div class="hero-content">
+        <h1 class="hero-title" id="hero-title">حَوِّل هكجين</h1>
+</h1>
+
+        <p class="hero-subtitle">
+          From <strong>Baalbak streets</strong> to serious gains — no excuses, just pure pump.
+        </p>
+        <button class="hero-cta" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">
+          <span class="hero-cta-dot"></span>
+          START THE PUMP
+        </button>
+      </div>
+      <div class="scroll-indicator">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- LESH NEHNA -->
+    <section id="why">
+      <div class="section-bg" style="background-image: url('baalbek.png');"></div>
+      <div class="section-overlay"></div>
+      <div class="section-inner">
+        <h2 class="section-title">LESH NEHNA?</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-title">Shu ma ken Hadafak, btusallo mn 3ena!</div>
+            <div class="why-text">
+              Mnse3dak be your diet plan and your workouts, designed specifically for you. 
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-title">3atul warak la tsir sahtak ahsan!</div>
+            <div class="why-text">
+              Your coach deyman ha ykon aam yshaj3ak tkhalles kll your plan.
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-title">Unique Atmosphere</div>
+            <div class="why-text">
+              Music, focus, and trainers who help you fix your form — not your love life.
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-title">Lebnene jokes, serious gains</div>
+            <div class="why-text">
+              We laugh, we joke, — but we take your progress seriously.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="section-bg" style="background-image: url('background.png');"></div>
+      <div class="section-overlay"></div>
+      <div class="section-inner">
+        <h2 class="section-title">PRICING</h2>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-label">PLAN</div>
+            <div class="pricing-name">Monthly Subscription</div>
+            <div class="pricing-price">$25 / month</div>
+            <div class="pricing-desc">
+              
+            </div>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-label">PLAN</div>
+            <div class="pricing-name">Daily Subscription</div>
+            <div class="pricing-price">$5 / day</div>
+            <div class="pricing-desc">
+            </div>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-label">PLAN</div>
+            <div class="pricing-name">VIP Subscription</div>
+            <div class="pricing-price">$60 / month</div>
+            <div class="pricing-desc">
+              With PT & Diet Plan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET OUR TRAINERS -->
+    <section id="trainers">
+      <div class="section-bg" style="background-image: url('backo.webp');"></div>
+      <div class="section-overlay"></div>
+      <div class="section-inner">
+        <h2 class="section-title">MEET OUR TRAINERS</h2>
+        <div class="trainers-grid">
+          <div class="trainer-card">
+            <div class="trainer-img" style="background-image: url('3.png');"></div>
+            <div class="trainer-body">
+              <div class="trainer-name">Abou Jamal</div>
+              <div class="trainer-role">Strength Coach</div>
+              <div class="trainer-text">
+                Ma bye7ke kteer, bas bye7mel kteer. If your deadlift doesn’t move, he will move you.
+              </div>
+            </div>
+          </div>
+          <div class="trainer-card">
+            <div class="trainer-img" style="background-image: url('1.png');"></div>
+            <div class="trainer-body">
+              <div class="trainer-name">Sara</div>
+              <div class="trainer-role">Diet Planner</div>
+              <div class="trainer-text">
+                She offers a diet plan that matches your goals!
+              </div>
+            </div>
+          </div>
+          <div class="trainer-card">
+            <div class="trainer-img" style="background-image: url('2.png');"></div>
+            <div class="trainer-body">
+              <div class="trainer-name">Fouad</div>
+              <div class="trainer-role">Personal Trainer</div>
+              <div class="trainer-text">
+                Beteb3ak kll l shaher la tusal la your goal.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-row">
+          <div>
+            Instagram:
+            <a href="https://instagram.com/yourgym" class="footer-link" target="_blank">@yourgym</a>
+          </div>
+          <div>
+            Phone: <span class="footer-link">+961 70 000 000</span>
+          </div>
+        </div>
+        <div class="footer-joke">
+          Nateyejna a2wa mn Lersel be baalbak.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Enable ScrollTrigger
+    window.addEventListener('load', () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // HERO TITLE WORD ANIMATION (Arabic Safe)
+const heroTitle = document.getElementById('hero-title');
+
+// keep the Arabic text as-is (no splitting)
+const originalText = heroTitle.textContent.trim();
+
+// animate the whole word smoothly
+gsap.from("#hero-title", {
+  opacity: 0,
+  y: 40,
+  duration: 1.2,
+  ease: "power3.out",
+  delay: 0.3
+});
+
+// subtitle animation
+gsap.from('.hero-subtitle', {
+  opacity: 0,
+  y: 20,
+  duration: 0.8,
+  ease: 'power2.out',
+  delay: 0.7
+});
+
+// CTA animation
+gsap.from('.hero-cta', {
+  opacity: 0,
+  y: 20,
+  duration: 0.8,
+  ease: 'power2.out',
+  delay: 0.9
+});
+
+
+
+      // SCROLL ANIMATIONS FOR SECTIONS
+      gsap.utils.toArray('.why-card').forEach((card, i) => {
+        gsap.to(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          },
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: i * 0.05,
+          ease: 'power2.out'
+        });
+      });
+
+      gsap.utils.toArray('.pricing-card').forEach((card, i) => {
+        gsap.to(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          },
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: i * 0.05,
+          ease: 'power2.out'
+        });
+      });
+
+      gsap.utils.toArray('.trainer-card').forEach((card, i) => {
+        gsap.to(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          },
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: i * 0.05,
+          ease: 'power2.out'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
